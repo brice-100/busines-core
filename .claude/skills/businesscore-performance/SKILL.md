@@ -18,22 +18,25 @@ Objectif ESF : API p95 < 2 s ; côté front viser **LCP < 2,5 s, INP < 200 ms, C
 ## Règles
 
 1. **Server Components par défaut.** `"use client"` uniquement sur les feuilles interactives (bouton épingler, formulaire, chat), jamais sur une page entière ni sur le layout. Le shell (Sidebar/Navbar) est serveur ; seuls le bouton menu mobile, la recherche et le menu avatar sont des îlots client.
-2. **Données côté serveur.** Les JSON (puis l'API `fintech-service`) sont lus dans des Server Components / fonctions `lib/server/*` marquées `import "server-only"` → ils ne finissent jamais dans le bundle client. Passer aux composants client uniquement les champs affichés.
+2. **Données côté serveur.** Les JSON statiques puis les appels au Kernel-Core (`lib/kernel/*`, voir `businesscore-kernel-bff`) sont faits dans des Server Components / Server Actions / fonctions marquées `import "server-only"` → ils ne finissent jamais dans le bundle client. Passer aux composants client uniquement les champs affichés.
 3. **Session lue côté serveur** (cookie HttpOnly + `middleware.ts` pour rediriger) au lieu d'un `useEffect` + spinner. Le rôle détermine la navigation dès le HTML initial.
 4. **Contextes ciblés** : un provider n'enveloppe que le segment qui en a besoin (ex. `ArticleProvider` seulement sous `/dashboard/blogueur` et `/dashboard/admin`).
 5. **Statique d'abord** : pages de contenu en SSG/ISR (`generateStaticParams`, `export const revalidate = 3600`) ; une seule route dynamique `app/decryptages/[categorie]/page.tsx` au lieu de 5 copies.
 6. **Lourds en différé** : `next/dynamic` pour Recharts, le chat Adja, les éditeurs ; Recharts uniquement dans le composant graphique (`ssr: false` si nécessaire) avec un `Skeleton` de même taille (pas de CLS).
 7. **Images** : `next/image` avec `sizes` et dimensions ; `priority` seulement pour l'image LCP ; pas de `<img>` brut ; domaines déclarés dans `next.config.ts`.
 8. **Polices** : `next/font` (déjà en place) ; limiter les graisses Poppins à celles utilisées.
-9. **Recherche globale** : ne pas importer tout `mock-data` dans le client ; appeler un endpoint de recherche (`/api/search` → Elasticsearch du `fintech-service`) avec debounce 250 ms et `AbortController`.
+9. **Recherche globale** : ne pas importer tout `mock-data` dans le client ; construire côté serveur un index léger (titre, résumé, catégorie, URL) des contenus statiques et des blogs publiés du Kernel, servi par un Route Handler `/api/search` mis en cache (`revalidate`), appelé avec debounce 250 ms et `AbortController`.
 10. **Listes longues** : pagination serveur ou « charger plus » ; virtualiser au-delà de ~200 éléments.
 11. **Streaming** : `loading.tsx` + `<Suspense>` autour des blocs lents pour afficher le shell immédiatement.
 12. **Pas de travail inutile au rendu** : pas de `JSON.parse(localStorage…)` répété à chaque rendu, `useMemo` pour les filtres coûteux, éviter `backdrop-blur` sur de grandes surfaces fixes (coûteux au scroll sur mobile).
 13. **Dev** : `next dev --turbopack`.
 
-## Côté back-end (`fintech-service`)
+## Côté Kernel-Core (BusinessCore n'a pas de back-end propre)
 
-Lectures fréquentes (liste d'articles publiés, formations, métiers) en cache Redis cache-aside avec TTL et invalidation par événement `esf.fintech.content-published.v1` ; recherche dans Elasticsearch, pas de `LIKE '%…%'` sur PostgreSQL ; pagination par curseur ; réponses compressées (gzip/br) ; en-têtes `Cache-Control`/`ETag` sur les contenus publics.
+- Lectures publiques (blogs publiés, catégories, cours) : `fetch` serveur avec `next: { revalidate: 300, tags: [...] }`, puis `revalidateTag` après une publication ou une modération → le Kernel n'est pas appelé à chaque visite.
+- Lancer les appels indépendants en parallèle (`Promise.all`), jamais en cascade ; timeout de 5 s par appel au Kernel ; afficher le shell immédiatement et streamer les blocs qui dépendent du Kernel (`<Suspense>`).
+- Paginer côté Kernel (`page`, `size` ≤ 20) ; ne jamais télécharger 1 000 éléments pour calculer un compteur (erreur constatée dans ksm-eshop) : utiliser les routes de comptage (`count-by-author`, `favorites/count`, `totalLikes`).
+- Images de couverture servies par `/api/files/{id}/content` via `next/image` (domaine déclaré dans `next.config.ts`).
 
 ## Protocole de mesure (avant/après chaque PR de refonte)
 

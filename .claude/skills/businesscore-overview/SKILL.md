@@ -48,7 +48,12 @@ Rôles actuels (`UserRole`) : `utilisateur`, `blogueur`, `administrateur` (+ mod
 
 ## Cible de la refonte
 
-Front Next.js conservé (le cahier des charges laisse le framework front ouvert) mais **sans logique métier ni secret**, rendu serveur par défaut ; back-end `fintech-service` en **Spring Boot WebFlux + R2DBC + PostgreSQL**, **Redis** (cache), **Elasticsearch** (recherche d'articles/formations), **Kafka** (événements ESF), **Spring Security + JWT** ; tout lancé par Docker Compose. Voir `businesscore-backend` et les skills `esf-*`.
+Décision d'équipe du 09/12/2026 : **aucun back-end propre**. Le **Kernel-Core YowYob est le back-end** des trois plateformes ESF (son module `education` couvre blogs, cours, favoris et candidatures de rédacteur ; `ratings` couvre commentaires et likes ; `auth`/`users` couvrent identité et profil). La refonte porte sur le front Next.js :
+1. **IHM / ergonomie** — skill `businesscore-ui-ux` ;
+2. **rapidité** — skill `businesscore-performance` ;
+3. **branchement au Kernel** à la place du localStorage et des JSON simulés, via un serveur Next.js intermédiaire sans logique métier — skill `businesscore-kernel-bff`.
+
+La refonte se fait dans **Antigravity IDE** : les mêmes skills sont copiés dans `.agents/skills/` (format identique) et résumés dans `AGENTS.md`.
 
 ## Commandes
 
@@ -58,7 +63,7 @@ npm run dev          # http://localhost:3000
 npm run build        # nécessite GROQ_API_KEY tant que le bug n°3 n'est pas corrigé
 npm run lint
 ```
-Comptes de démo : voir `data/utilisateurs.json` (à remplacer par un seed back-end avec mots de passe hachés).
+Comptes de démo : voir `data/utilisateurs.json` (à supprimer quand l'authentification passera par le Kernel-Core).
 
 ## Conventions d'équipe
 

@@ -67,20 +67,21 @@ Conséquence : chaque application doit avoir (ou partager) un **back-end Spring 
 | **0. Assainissement** (rapide) | MAJ Next.js corrigée, lockfile régénéré, client IA instancié à la demande, suppression `app/data/`, `.env.example` | `npm ci && npm run build` passent sans clé |
 | **1. Shell & design system** | Nouveau `MainLayout` serveur à scroll natif, Sidebar groupée par rôle + barre basse mobile, Navbar compacte avec menu avatar, tokens uniquement, `Skeleton`/`EmptyState`/`Toast`/`Modal` de confirmation | Lighthouse mobile avant/après, checklist IHM |
 | **2. Performance front** | Server Components par défaut, données lues côté serveur, route dynamique unique pour les décryptages, Recharts et Adja en `dynamic()`, `loading.tsx`/`error.tsx` | First Load JS ≤ 130 kB par route, `/dashboard` < 150 kB |
-| **3. Back-end `fintech-service`** | Spring Boot WebFlux + R2DBC + PostgreSQL, Spring Security JWT, Redis, Elasticsearch, Kafka (outbox), Docker Compose | OpenAPI publiée, tests WebTestClient/Testcontainers |
-| **4. Branchement & suppression des mocks** | Front branché sur l'API (cookies HttpOnly, middleware), suppression `auth-context`/`article-context` localStorage | Plus aucun mot de passe/jeton dans le navigateur |
-| **5. Intégration ESF** | Événements `fintech.content-published`, `document.available` ; RBAC via Kernel-Core ; Adja en RAG sur Elasticsearch | Recette ESF : isolation A/B, idempotence, mode IA dégradé |
+| **3. Branchement au Kernel-Core** | Serveur Next.js intermédiaire (`lib/kernel/*`) : authentification + MFA, profil, blogs (`education/blogs`), candidature blogueur, modération, commentaires et likes (`ratings`), épingles (`education/favorites`), cours ; cookies `HttpOnly`, `middleware.ts` | Plus aucun mot de passe ni jeton dans le navigateur ; tests avec MSW |
+| **4. Suppression des simulations** | Retrait de `auth-context`, `article-context`, `/api/logs`, `/api/user/profile`, `data/utilisateurs.json`, `app/data/` | Aucune donnée métier en localStorage ni en fichier JSON écrit |
+| **5. Intégration ESF** | Contexte d'organisation et rôles lus au Kernel (BF-02), Adja avec réponses sourcées sur les blogs publiés, mode IA dégradé | Recette ESF : droits par rôle, Kernel indisponible, IA coupée |
 
-Les phases 1–2 améliorent immédiatement l'ergonomie et la vitesse sans dépendre du back-end ; la phase 3 peut démarrer en parallèle.
+**Décision du 09/12/2026 : aucun back-end propre.** Le Kernel-Core est le back-end des trois plateformes ; son module `education` (blogs, cours, favoris, candidatures de rédacteur) et son module `ratings` (commentaires, likes) couvrent l'essentiel de BusinessCore. Les phases 1–2 améliorent tout de suite l'ergonomie et la vitesse ; la phase 3 remplace les simulations par le Kernel. La refonte se fait dans Antigravity IDE (skills dans `.agents/skills/`, résumé dans `AGENTS.md`).
 
-## 5. Skills Claude Code fournis (`.claude/skills/`)
+## 5. Skills fournis (`.claude/skills/` pour Claude Code, `.agents/skills/` pour Antigravity)
 
 | Skill | Portée |
 |---|---|
 | `businesscore-overview` | Carte du dépôt, dettes, cible |
 | `businesscore-ui-ux` | Règles d'IHM, navigation par rôle, design system, accessibilité |
 | `businesscore-performance` | Règles de rapidité, budgets, protocole de mesure |
-| `businesscore-backend` | `fintech-service` WebFlux/R2DBC : schéma, API, états, branchement du front |
+| `businesscore-kernel-bff` | Branchement au Kernel-Core : correspondance écran → route Kernel, architecture `lib/kernel/*`, migration étape par étape |
+| `esf-kernel-core-integration` | En-têtes, authentification, routes et pièges du Kernel (commun aux 3 apps) |
 | `esf-query-based-design` | Méthode QBD + registre complet des 209 opérations (`references/registre-qbd.md`) |
 | `esf-architecture` | Architecture cible ESF, rôle exact de chaque technologie, patterns, compose |
 | `esf-event-integration` | Kafka : topics, enveloppe, outbox, idempotence, flux paiement → dépense |
@@ -91,7 +92,8 @@ Claude les charge automatiquement quand une tâche correspond à leur descriptio
 
 ## 6. Décisions à prendre par l'équipe / la MOA
 
-1. Back-end : un `fintech-service` dans ce dépôt (sous `services/`) ou un dépôt séparé ?
-2. Identité : branchement direct au Kernel-Core dès maintenant, ou `auth-service` local adaptateur en attendant l'accès YowYob ?
-3. ESF-143/134 : périmètre exact de la « Fintech » et mission des blogueurs.
-4. Conserver Next.js pour le front (recommandé, autorisé par le cahier des charges) ?
+1. ~~Back-end propre~~ → tranché : le Kernel-Core est le back-end.
+2. Accès Kernel pour BusinessCore : obtenir un `X-Client-Id`/`X-Api-Key` dédiés et créer les catégories de décryptage dans `education/categories`.
+3. Historique d'activité utilisateur : le Kernel n'a pas d'équivalent direct (seulement `audit-logs` côté admin) — reconstruire depuis favoris/commentaires ou demander l'ajout à YowYob.
+4. ESF-143/134 : périmètre exact de la « Fintech » et mission des blogueurs.
+5. ~~Front~~ → Next.js conservé.

@@ -5,6 +5,11 @@ description: Architecture cible et stack technique imposée de la plateforme int
 
 # Architecture ESF (eShop – SmartExpense – Fintech)
 
+> **Décision d'équipe du 09/12/2026 — à appliquer en priorité sur le reste de ce document.**
+> Le **Kernel-Core YowYob est le back-end des trois plateformes**. Les équipes ne développent **pas** de `eshop-service`, `smartexpense-service` ni `fintech-service` pour l'instant : chaque application est un front Next.js dont le serveur sert seulement d'intermédiaire (BFF) vers le Kernel (voir `esf-kernel-core-integration` et `businesscore-kernel-bff`).
+> Les technologies imposées (WebFlux, R2DBC, PostgreSQL, Redis, Elasticsearch, Kafka, Spring Security) décrivent l'architecture **du Kernel et de l'écosystème**. Le schéma et les règles ci-dessous restent la référence pour expliquer ces choix en soutenance, et pour le jour où un besoin non couvert par le Kernel obligerait à créer un service. Dans ce cas, rédiger d'abord un ADR.
+> Point à faire valider par l'encadrant : le cahier des charges (§3.1.3) présente ces technologies comme une contrainte imposée au projet ; montrer où le Kernel les utilise, ou quelle partie l'équipe implémente elle-même.
+
 ## Le système en une phrase
 
 Trois applications clientes (**eShop**, **SmartExpense**, **Fintech**) consomment les *business services mutualisés* du **Kernel-Core** (YowYob) via des API sécurisées (JWT + HTTPS) et coopèrent de façon asynchrone par **Kafka**. Aucun service métier n'est dupliqué dans une application cliente.

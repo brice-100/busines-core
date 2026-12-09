@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "skills:sync": "node -e \"const fs=require('fs');fs.rmSync('.agents/skills',{recursive:true,force:true});fs.cpSync('.claude/skills','.agents/skills',{recursive:true});console.log('Skills copiés vers .agents/skills')\""
   },
   "dependencies": {
     "@google/generative-ai": "^0.21.0",
