@@ -2,6 +2,7 @@ import React from 'react';
 import { Badge } from '@/components/ui/Badge';
 import { ShieldAlert, ShieldCheck, PenTool, User } from 'lucide-react';
 import type { UserRole } from '@/types';
+import { ROLE_LABELS } from '@/lib/navigation';
 
 interface RoleBadgeProps {
   role: UserRole;
@@ -23,14 +24,14 @@ export function RoleBadge({ role, isBanned }: RoleBadgeProps) {
       return (
         <Badge variant="violet" className="font-bold flex items-center gap-1 shadow-sm">
           <ShieldCheck className="h-3 w-3" />
-          Admin
+          {ROLE_LABELS.administrateur}
         </Badge>
       );
     case 'blogueur':
       return (
         <Badge variant="primary" className="font-bold flex items-center gap-1 shadow-sm">
           <PenTool className="h-3 w-3" />
-          Blogueur
+          {ROLE_LABELS.blogueur}
         </Badge>
       );
     case 'utilisateur':
@@ -39,7 +40,7 @@ export function RoleBadge({ role, isBanned }: RoleBadgeProps) {
       return (
         <Badge variant="gray" className="font-semibold flex items-center gap-1">
           <User className="h-3 w-3" />
-          Utilisateur
+          {ROLE_LABELS[role] ?? ROLE_LABELS.utilisateur}
         </Badge>
       );
   }

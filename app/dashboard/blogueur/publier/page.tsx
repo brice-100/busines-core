@@ -7,6 +7,7 @@ import { useArticles } from "@/lib/article-context";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { ArrowLeft, Save } from "lucide-react";
+import { useToast } from "@/components/ui/Toast";
 
 export default function PublierPage() {
   const router = useRouter();
@@ -16,6 +17,7 @@ export default function PublierPage() {
   
   const { currentUser } = useAuth();
   const { articles, publishArticle, updateArticle } = useArticles();
+  const { toast } = useToast();
 
   const [titre, setTitre] = useState("");
   const [resume, setResume] = useState("");
@@ -29,7 +31,7 @@ export default function PublierPage() {
       const articleToEdit = articles.find(a => a.id === editId);
       if (articleToEdit) {
         if (articleToEdit.auteurId !== currentUser?.id && currentUser?.role !== "administrateur") {
-          alert("Vous n'avez pas l'autorisation de modifier cet article.");
+          toast({ title: "Modification impossible", description: "Vous n'avez pas l'autorisation de modifier cet article.", variant: "error" });
           router.push("/dashboard");
           return;
         }
@@ -41,7 +43,7 @@ export default function PublierPage() {
         setImage(articleToEdit.image || "");
       }
     }
-  }, [editId, articles, currentUser, router]);
+  }, [editId, articles, currentUser, router, toast]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -61,10 +63,10 @@ export default function PublierPage() {
 
     if (editId) {
       updateArticle(editId, data);
-      alert("Article mis à jour avec succès.");
+      toast({ title: "Article mis à jour", variant: "success" });
     } else {
       publishArticle(data);
-      alert("Article publié avec succès.");
+      toast({ title: "Article publié", variant: "success" });
     }
 
     if (currentUser.role === "administrateur") {

@@ -61,29 +61,29 @@ export default function HomePage() {
   const featuredArticles = getFeaturedArticles();
 
   return (
-    <div className="flex flex-col w-full bg-white px-6 md:px-12 lg:px-20 py-10 space-y-20">
+    <div className="flex w-full flex-col space-y-12 lg:space-y-16">
       {/* =============================================
           SECTION HERO
           ============================================= */}
-      <section className="relative flex flex-col md:flex-row items-center justify-between pt-6 pb-6">
-        <div className="relative z-10 w-full md:w-[48%] pr-2 md:pr-6 animate-fade-in mb-12 md:mb-0">
-          <h1 className="text-[2.5rem] md:text-5xl lg:text-[3.5rem] font-bold text-[#1e293b] leading-tight mb-8 tracking-tight">
+      <section className="relative flex flex-col items-center justify-between gap-8 md:flex-row">
+        <div className="relative z-10 w-full animate-fade-in md:w-[48%] md:pr-6">
+          <h1 className="text-4xl md:text-5xl lg:text-[3.5rem] font-bold text-[#1e293b] leading-tight mb-5 tracking-tight">
             Comprendre, Apprendre,<br />
             Décrypter <span className="text-[#2563eb]">la Finance.</span>
           </h1>
 
-          <p className="text-slate-600 text-[15px] md:text-base mb-10 leading-relaxed max-w-md font-medium">
+          <p className="text-slate-600 text-[15px] md:text-base mb-7 leading-relaxed max-w-md font-medium">
             Business Core vous accompagne dans la découverte de la fintech,
             des formations et des opportunités de carrière.
           </p>
 
-          <div className="flex flex-wrap gap-6 items-center">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             {/* BOUTON BLEU : Grâce à tailwind-merge, text-white force le texte et l'icône en blanc pur */}
             <Button
               href="/explorer"
               variant="primary"
               size="lg"
-              className="bg-[#2563eb] text-white hover:bg-blue-700 font-semibold shadow-md"
+              className="whitespace-nowrap bg-[#2563eb] text-white hover:bg-blue-700 font-semibold shadow-md"
             >
               Explorer la plateforme <ArrowRight className="ml-2 h-4 w-4 text-white" />
             </Button>
@@ -92,7 +92,7 @@ export default function HomePage() {
               href="/decryptages"
               variant="outline"
               size="lg"
-              className="border border-slate-200 text-[#2563eb] bg-white hover:bg-slate-50 font-semibold shadow-sm"
+              className="whitespace-nowrap border border-slate-200 text-[#2563eb] bg-white hover:bg-slate-50 font-semibold shadow-sm"
             >
               Découvrir la Fintech
             </Button>
@@ -116,7 +116,7 @@ export default function HomePage() {
       {/* =============================================
           SECTION ACCÈS RAPIDE
           ============================================= */}
-      <section className="py-4">
+      <section>
         <div className="flex items-center justify-between mb-8">
           <h2 className="text-xl font-bold text-[#1e293b]">Accès rapide</h2>
           <Button 
@@ -161,7 +161,7 @@ export default function HomePage() {
       {/* =============================================
           À LA UNE & NOS UNIVERS
           ============================================= */}
-      <section className="pb-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
 
         {/* À la une */}
         <div className="lg:col-span-5 flex flex-col">
