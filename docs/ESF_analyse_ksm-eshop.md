@@ -21,7 +21,7 @@ C'est l'application la plus avancée des trois : elle utilise déjà les vrais s
 | Élément | Actuel | Exigé (rapport 4GI) | Écart |
 |---|---|---|---|
 | Front | Next.js **16.2.6**, React 19.2, Tailwind 4, next-intl (fr/en), Zustand, SWR | Libre | OK |
-| Back-end | Routes API Next.js (65 fichiers de route) qui appellent le Kernel | Spring Boot WebFlux + Reactor + R2DBC | **Pas de back-end Java** |
+| Back-end | Routes API Next.js (52 fichiers de route) qui appellent le Kernel | Spring Boot WebFlux + Reactor + R2DBC | **Pas de back-end Java** |
 | Persistance locale | Fichiers JSON `.data/*.json` (commandes, clients, paniers, utilisateurs) | PostgreSQL ACID | Écritures non atomiques, perdues au déploiement |
 | Cache | Aucun (`cache: 'no-store'` partout) | Redis | Manquant |
 | Recherche produits | Filtre côté client | Elasticsearch | Manquant |
