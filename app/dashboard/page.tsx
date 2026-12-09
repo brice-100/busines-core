@@ -105,7 +105,7 @@ export default function DashboardPage() {
       {/* ── HEADER ── */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div className="flex items-center gap-4">
-          <div className="h-16 w-16 rounded-full bg-gradient-primary flex items-center justify-center flex-shrink-0 shadow-lg overflow-hidden">
+          <div className="h-16 w-16 rounded-full bg-primary text-white flex items-center justify-center flex-shrink-0 shadow-lg overflow-hidden">
             {currentUser.avatar ? (
               <img src={currentUser.avatar} alt="Avatar" className="w-full h-full object-cover" />
             ) : (
@@ -244,7 +244,7 @@ export default function DashboardPage() {
 
       {/* ── LIEN VERS PROFIL ── */}
       <Card padding="md" className="flex flex-col sm:flex-row items-center gap-4 bg-gradient-to-r from-primary-50 to-violet-50 border-primary/10">
-        <div className="h-12 w-12 rounded-full bg-gradient-primary flex items-center justify-center flex-shrink-0">
+        <div className="h-12 w-12 rounded-full bg-primary text-white flex items-center justify-center flex-shrink-0">
           <User className="h-6 w-6 text-white" />
         </div>
         <div className="text-center sm:text-left flex-1">

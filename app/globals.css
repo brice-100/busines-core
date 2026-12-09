@@ -6,9 +6,13 @@
    =================================================== */
 
 
+/* Polices chargées par next/font (app/layout.tsx) : on référence leurs variables */
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-poppins), system-ui, sans-serif;
+}
+
 @theme {
-  --font-sans: "Inter", system-ui, sans-serif;
-  --font-display: "Poppins", system-ui, sans-serif;
 
   /* Palette BusinessCore */
   --color-primary-50: #eff6ff;
@@ -88,13 +92,18 @@
   --carrieres: #2563eb;
 }
 
+/* ===================================================
+   IMPORTANT (Tailwind CSS 4) : toute règle écrite HORS d'un @layer
+   l'emporte sur les classes utilitaires (p-*, m-*, text-*…).
+   Les styles de base vont dans @layer base, les classes maison
+   dans @layer components. Ne rien ajouter hors couche.
+   =================================================== */
+@layer base {
 /* Reset et base */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 html {
@@ -104,7 +113,7 @@ html {
 }
 
 body {
-  font-family: var(--font-sans);
+  font-family: var(--font-inter), system-ui, sans-serif;
   background-color: var(--color-background);
   color: var(--text-dark);
   min-height: 100vh;
@@ -118,11 +127,6 @@ body {
 }
 
 
-/* Base section spacing */
-section {
-  padding-top: 2rem;
-  padding-bottom: 2rem;
-}
 
 ::-webkit-scrollbar {
   width: 6px;
@@ -165,7 +169,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-display);
+  font-family: var(--font-poppins), system-ui, sans-serif;
   font-weight: 700;
   line-height: 1.35; 
   color: var(--color-secondary);
@@ -181,6 +185,9 @@ a {
   text-decoration: none;
 }
 
+}
+
+@layer components {
 /* Utilitaire : gradient text */
 .gradient-text {
   background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
@@ -510,7 +517,7 @@ ul.clean-list li {
 }
 
 .adja-panel-title {
-  font-family: var(--font-display);
+  font-family: var(--font-poppins), system-ui, sans-serif;
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.2;
@@ -622,7 +629,7 @@ ul.clean-list li {
 }
 
 .adja-empty-title {
-  font-family: var(--font-display);
+  font-family: var(--font-poppins), system-ui, sans-serif;
   font-size: 1.1rem;
   font-weight: 700;
   color: #0f172a;
@@ -731,17 +738,37 @@ ul.clean-list li {
 }
 
 /* ─── Mobile responsiveness ─── */
+/* Sous lg, la barre de navigation basse occupe ~3.5rem : on place Adja au-dessus */
+@media (max-width: 1023px) {
+  .adja-bubble-btn {
+    bottom: calc(4.5rem + env(safe-area-inset-bottom));
+    right: 1rem;
+    width: 3rem;
+    height: 3rem;
+  }
+  .adja-panel {
+    bottom: calc(8rem + env(safe-area-inset-bottom));
+  }
+}
+
 @media (max-width: 480px) {
   .adja-panel {
     width: calc(100vw - 2rem);
-    height: calc(100vh - 8rem);
+    height: calc(100dvh - 12rem);
     right: 1rem;
-    bottom: 5rem;
     border-radius: 1rem;
   }
+}
+}
 
-  .adja-bubble-btn {
-    bottom: 1rem;
-    right: 1rem;
+/* Accessibilité : réduire les animations si l'utilisateur le demande */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

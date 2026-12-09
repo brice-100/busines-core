@@ -3,11 +3,14 @@
 import React, { useEffect } from "react";
 import { useAuth } from "@/lib/auth-context";
 import { useRouter, usePathname } from "next/navigation";
+import { useToast } from "@/components/ui/Toast";
+import { PageSkeleton } from "@/components/ui/Skeleton";
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const { currentUser, isAuthenticated, isLoading, logout } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
+  const { toast } = useToast();
 
   useEffect(() => {
     if (!isLoading) {
@@ -18,7 +21,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
       if (currentUser.isBanned) {
         logout();
-        alert("Votre compte a été suspendu par l'administration.");
+        toast({ title: "Compte suspendu", description: "Votre compte a été suspendu par l'administration.", variant: "error" });
         router.push("/login");
         return;
       }
@@ -31,13 +34,11 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       }
 
     }
-  }, [isLoading, isAuthenticated, currentUser, router, pathname, logout]);
+  }, [isLoading, isAuthenticated, currentUser, router, pathname, logout, toast]);
 
   if (isLoading || !currentUser) {
     return (
-      <div className="flex items-center justify-center min-h-[50vh]">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
-      </div>
+      <PageSkeleton cards={4} />
     );
   }
 

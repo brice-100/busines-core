@@ -1,113 +1,128 @@
 "use client";
 
-import React from 'react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { X, Home, Compass, BookOpen, TrendingUp, Users, Briefcase, Sparkles, Info, User, History } from 'lucide-react';
-import { useAuth } from '@/lib/auth-context';
+import React, { useEffect, useRef } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { X, Info } from "lucide-react";
+import { useAuth } from "@/lib/auth-context";
+import { getActiveHref, getNavGroups } from "@/lib/navigation";
+import { cn } from "@/lib/utils";
+import Logo from "./Logo";
 
 interface SidebarProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
+/**
+ * Barre latérale : fixe sur ordinateur (≥ lg), tiroir sur mobile/tablette.
+ * Entrées groupées et filtrées selon le rôle (voir lib/navigation.ts).
+ */
 export default function Sidebar({ isOpen, onClose }: SidebarProps) {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "/";
+  const { currentUser, isLoading } = useAuth();
+  const closeRef = useRef<HTMLButtonElement>(null);
 
-  const { currentUser } = useAuth();
+  const groups = getNavGroups(currentUser?.role ?? null);
+  const activeHref = getActiveHref(pathname, groups.flatMap((g) => g.items));
 
-  const menuItems = [
-    { title: "Accueil", subtitle: "Tableau de bord",  href: "/", icon: Home },
-    { title: "Explorer", subtitle: "Fintech & Monnaie", href: "/explorer", icon: Compass },
-    { title: "Formations", subtitle: "Cours & Établissements", href: "/formations", icon: BookOpen },
-    { title: "Décryptages", subtitle: "Comprendre & Analyser", href: "/decryptages", icon: TrendingUp },
-    { title: "Juniors", subtitle: "Par niveau scolaire", href: "/juniors", icon: Users },
-    { title: "Carrières", subtitle: "Métiers & Débouchés",  href: "/carrieres", icon: Briefcase },
-    { title: "Innovation", subtitle: "Startups & Tendances",  href: "/innovation", icon: Sparkles },
-    { title: "À propos", subtitle: "Notre mission", href: "/a-propos", icon: Info },
-  ];
-
-  if (currentUser) {
-    menuItems.splice(1, 0, 
-      { title: "Mon Espace", subtitle: "Tableau de bord", href: "/dashboard", icon: Home },
-      { title: "Profil", subtitle: "Mes informations", href: "/dashboard/profile", icon: User },
-      { title: "Historique", subtitle: "Mes activités", href: "/dashboard/history", icon: History }
-    );
-  }
+  // Tiroir mobile : fermeture avec Échap et focus sur le bouton de fermeture
+  useEffect(() => {
+    if (!isOpen) return;
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [isOpen, onClose]);
 
   return (
-    <aside className={`fixed top-0 left-0 z-30 h-screen w-64 transform bg-[#ffffff] text-slate-400 p-4 flex flex-col select-none border-r border-white transition-transform duration-300 ease-in-out ${isOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0 lg:static lg:flex`}>
-      
-      <div className="flex items-center justify-between px-3 py-6 mb-2">
-        <div className="flex items-center gap-3 pl-3">
-          <div className="w-10 h-10 bg-[#2563eb] rounded-xl flex items-center justify-center shadow-md shadow-blue-500/20 flex-shrink-0">
-            <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
-            </svg>
-          </div>
-          <div className="flex flex-col">
-            <span className="text-[#1e293b] font-extrabold text-lg tracking-tight leading-none">BusinessCore</span>
-            <span className="text-[10px] text-[#2563eb] font-bold tracking-widest uppercase mt-1">Fintech & Innovation</span>
-          </div>
+    <>
+      {isOpen && (
+        <div className="fixed inset-0 z-40 bg-secondary/40 lg:hidden" onClick={onClose} aria-hidden />
+      )}
+
+      <aside
+        id="navigation-principale"
+        aria-label="Navigation principale"
+        className={cn(
+          "fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-secondary-100 bg-surface transition-transform duration-200 lg:sticky lg:top-0 lg:z-auto lg:h-dvh lg:w-64 lg:translate-x-0",
+          isOpen ? "translate-x-0 shadow-xl" : "-translate-x-full",
+        )}
+      >
+        <div className="flex h-16 shrink-0 items-center justify-between px-5">
+          <Logo onClick={onClose} />
+          <button
+            ref={closeRef}
+            type="button"
+            onClick={onClose}
+            className="rounded-lg p-2 text-slate-500 hover:bg-secondary-50 hover:text-secondary lg:hidden"
+            aria-label="Fermer le menu"
+          >
+            <X className="h-5 w-5" />
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={onClose}
-          className="lg:hidden p-2 rounded-full text-slate-300 hover:bg-slate-100 hover:text-slate-600 transition-colors"
-          aria-label="Fermer le menu"
-        >
-          <X className="h-5 w-5" />
-        </button>
-      </div>
 
-      <nav className="flex-1 min-h-0 flex flex-col gap-1 overflow-y-auto py-2">
-        {menuItems.map((item, idx) => {
-          const isActive = pathname === item.href || (pathname?.startsWith(item.href) && item.href !== '/');
-          const Icon = item.icon;
-          return (
-            <Link
-              key={idx}
-              href={item.href}
-              onClick={onClose}
-              className={`w-full flex items-center gap-4 py-3 pl-6 pr-4 mr-4 rounded-r-2xl transition-all duration-200 text-left ${
-                isActive
-                  ? 'bg-blue-50/50'
-                  : 'hover:bg-slate-50'
-              }`}
-            >
-              <Icon className={`h-5 w-5 flex-shrink-0 ${isActive ? 'text-[#2563eb]' : 'text-slate-400'}`} />
-              <div className="flex flex-col">
-                <span className={`text-[14px] leading-tight ${isActive ? 'font-bold text-[#2563eb]' : 'text-[#1e293b] font-semibold'}`}>
-                  {item.title}
-                </span>
-                <span className={`text-[10px] mt-0.5 ${isActive ? 'text-blue-600/70 font-medium' : 'text-slate-500'}`}>
-                  {item.subtitle}
-                </span>
-              </div>
-            </Link>
-          );
-        })}
-      </nav>
+        <nav className="flex-1 overflow-y-auto px-3 pb-4">
+          {groups.map((group) => (
+            <div key={group.title} className="mt-5 first:mt-2">
+              <p className="px-3 pb-1.5 text-xs font-semibold uppercase tracking-wider text-slate-500">{group.title}</p>
+              <ul className="space-y-0.5">
+                {group.items.map((item) => {
+                  const active = item.href === activeHref;
+                  const Icon = item.icon;
+                  return (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        onClick={onClose}
+                        aria-current={active ? "page" : undefined}
+                        className={cn(
+                          "flex min-h-10 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                          active
+                            ? "bg-primary-50 text-primary"
+                            : "text-slate-700 hover:bg-secondary-50 hover:text-secondary",
+                        )}
+                      >
+                        <Icon className={cn("h-[18px] w-[18px] shrink-0", active ? "text-primary" : "text-slate-500")} aria-hidden />
+                        {item.label}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </nav>
 
-      <div className="p-4 mt-auto mb-8 border-t border-slate-100 flex flex-col gap-3">
-        {!currentUser ? (
-          <>
-            <Link 
-              href="/login"
-              className="w-full py-3.5 bg-[#2563eb] hover:bg-blue-700 text-white rounded-xl text-sm font-bold text-center transition-colors shadow-sm"
-            >
-              Connexion
-            </Link>
-            <Link 
-              href="/login?mode=visiteur"
-              className="w-full py-3.5 bg-white border border-slate-200 text-[#1e293b] hover:bg-slate-50 rounded-xl text-sm font-bold text-center transition-colors"
-            >
-              Mode visiteur
-            </Link>
-          </>
-        ) : null}
-      </div>
-
-    </aside>
+        <div className="shrink-0 space-y-2 border-t border-secondary-100 p-4">
+          {!isLoading && !currentUser && (
+            <div className="grid grid-cols-2 gap-2">
+              <Link
+                href="/login"
+                onClick={onClose}
+                className="rounded-lg bg-primary px-3 py-2.5 text-center text-sm font-semibold text-white hover:bg-primary-700"
+              >
+                Connexion
+              </Link>
+              <Link
+                href="/register"
+                onClick={onClose}
+                className="rounded-lg border border-secondary-100 px-3 py-2.5 text-center text-sm font-semibold text-secondary hover:bg-secondary-50"
+              >
+                S&apos;inscrire
+              </Link>
+            </div>
+          )}
+          <Link
+            href="/a-propos"
+            onClick={onClose}
+            className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-secondary-50 hover:text-secondary"
+          >
+            <Info className="h-4 w-4" aria-hidden />
+            À propos
+          </Link>
+        </div>
+      </aside>
+    </>
   );
 }

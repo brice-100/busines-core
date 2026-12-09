@@ -96,7 +96,14 @@ function globalSearch(query: string): SearchResult[] {
 // ===================================================
 // Composant principal
 // ===================================================
-export function GlobalSearch() {
+interface GlobalSearchProps {
+  className?: string;
+  autoFocus?: boolean;
+  /** Appelé après une navigation (ex. pour fermer le panneau de recherche mobile). */
+  onNavigate?: () => void;
+}
+
+export function GlobalSearch({ className, autoFocus, onNavigate }: GlobalSearchProps = {}) {
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
@@ -135,8 +142,9 @@ export function GlobalSearch() {
       setQuery("");
       setIsOpen(false);
       router.push(href);
+      onNavigate?.();
     },
-    [router]
+    [router, onNavigate]
   );
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -183,7 +191,7 @@ export function GlobalSearch() {
   let globalIdx = -1;
 
   return (
-    <div ref={containerRef} className="relative hidden md:flex flex-1 max-w-lg mx-auto">
+    <div ref={containerRef} className={className ?? "relative flex w-full max-w-lg"}>
       <form onSubmit={handleSubmit} className="relative w-full group">
         <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 group-focus-within:text-primary transition-colors pointer-events-none" />
         <input
@@ -194,8 +202,9 @@ export function GlobalSearch() {
           onKeyDown={handleKeyDown}
           onFocus={() => query.trim().length >= 2 && setIsOpen(true)}
           placeholder="Rechercher un sujet, une formation, un métier..."
-          className="w-full pl-11 pr-10 py-3 bg-white hover:bg-gray-50 border border-gray-200 rounded-full text-sm font-medium text-secondary placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/30 transition-all shadow-sm"
+          className="w-full pl-11 pr-10 py-2.5 bg-white hover:bg-gray-50 border border-gray-200 rounded-full text-sm font-medium text-secondary placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/30 transition-all shadow-sm"
           aria-label="Recherche globale"
+          autoFocus={autoFocus}
           autoComplete="off"
         />
         {query && (
