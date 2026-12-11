@@ -14,7 +14,7 @@
       {
         "titre": "Planification financière personnelle",
         "contenu": "La planification financière consiste à définir tes objectifs (court, moyen, long terme), inventorier tes ressources, et construire un plan pour atteindre ces objectifs. Elle inclut budget, épargne, investissement et préparation fiscale. Utilise des outils (tableur, apps) et révise ton plan chaque année.",
-        "exemple": "Objectif : acheter un appartement en 10 ans à 50 000€. Si tu épargnes 400€/mois et investis avec rendement moyen 4% annuel, tu peux atteindre cet objectif. Tu dois aussi prendre en compte frais et taxes.",
+        "exemple": "Objectif : acheter un appartement à 30 000 000 FCFA en 10 ans. Si tu épargnes 210 000 FCFA/mois et investis avec un rendement moyen de 4 % par an, tu peux atteindre cet objectif. Tu dois aussi prendre en compte les frais et les taxes.",
         "questions": ["Quels sont tes objectifs financiers sur 5 et 10 ans ?","Quelle méthode utilises-tu pour suivre tes finances ?"]
       },
       {
@@ -26,13 +26,13 @@
       {
         "titre": "Fonds d'urgence et patrimoine personnel",
         "contenu": "Un fonds d'urgence couvre 3-6 mois de dépenses fixes. Le patrimoine regroupe toutes tes possessions financières et non-financières (comptes, investissements, immobilier). Protège ton patrimoine par diversification et assurances.",
-        "exemple": "Tu as 2000€/mois de dépenses : fonds d'urgence = 6000-12000€. Patrimoine = épargne + PEA + petit appartement. Assure-toi d'avoir assurance habitation et santé.",
+        "exemple": "Tu as 300 000 FCFA/mois de dépenses : fonds d'urgence = 900 000 à 1 800 000 FCFA. Patrimoine = épargne + actions (par exemple à la BVMAC) + terrain ou petit appartement. Assure-toi d'avoir une assurance habitation et santé.",
         "questions": ["Quelles composantes contient ton patrimoine ?","Quel montant viser pour ton fonds d'urgence ?"]
       },
       {
         "titre": "Objectifs financiers à long terme",
         "contenu": "Fixe objectifs financiers précis : retraite, achat immobilier, projet pro. Estime coûts, ajuste horizon et le niveau de risque. Utilise véhicules fiscaux avantageux (ex : plan épargne retraite, comptes dédiés) selon pays.",
-        "exemple": "Objectif retraite : accumuler 200 000€ à 65 ans. Calcule épargne mensuelle selon rendement attendu et commence tôt pour profiter des intérêts composés.",
+        "exemple": "Objectif retraite : accumuler 100 000 000 FCFA à 65 ans. Calcule ton épargne mensuelle selon le rendement attendu et commence tôt pour profiter des intérêts composés.",
         "questions": ["Quel est ton objectif long terme principal ?","Quel horizon temporel choisis-tu ?"]
       },
       {
@@ -58,19 +58,19 @@
       {
         "titre": "Fonctionnement du crédit",
         "contenu": "Le crédit permet d'emprunter aujourd'hui et rembourser plus tard avec intérêts. Comprends le coût total (capital + intérêts), les mensualités, garanties et assurances. Compare TAEG (taux annuel effectif global) pour décider.",
-        "exemple": "Emprunter 10 000€ à 5% sur 3 ans → mensualité ~299€, coût total des intérêts ~764€.",
+        "exemple": "Emprunter 5 000 000 FCFA à 5 % sur 3 ans → mensualité ≈ 149 850 FCFA, coût total des intérêts ≈ 394 600 FCFA.",
         "questions": ["Qu'est-ce que le TAEG ?","Pourquoi comparer plusieurs offres de crédit ?"]
       },
       {
         "titre": "Crédit étudiant vs crédit immobilier",
         "contenu": "Crédit étudiant souvent à taux bas et différé possible. Crédit immobilier = longue durée, nécessite garanties (hypothèque). Compare durée, taux fixe vs variable, flexibilité de remboursement.",
-        "exemple": "Crédit étudiant : 5000€ à 2% différé 1 an. Crédit immobilier : 150 000€ à 3% sur 20 ans. Les durées changent le coût total.",
+        "exemple": "Crédit étudiant : 2 000 000 FCFA à 2 % avec un différé d'un an. Crédit immobilier : 40 000 000 FCFA à 3 % sur 20 ans. Les durées changent le coût total.",
         "questions": ["Quels avantages du crédit étudiant ?","Pourquoi la durée influence fortement le coût ?"]
       },
       {
         "titre": "Crédit à la consommation et endettement responsable",
         "contenu": "Crédit conso = rapide mais taux plus élevés. Évite l'utilisation systématique pour consommation courante. Priorise remboursement de dettes à taux élevés avant d'investir.",
-        "exemple": "Carte revolving: emprunte 1000€ → taux 20% → intérêts élevés si remboursement minimal. Mieux : rembourser en totalité rapidement.",
+        "exemple": "Carte revolving : tu empruntes 500 000 FCFA → taux 20 % → intérêts élevés si tu ne rembourses que le minimum. Mieux : rembourser en totalité rapidement.",
         "questions": ["Pourquoi éviter le crédit revolving ?","Comment prioriser remboursements ?"]
       },
       {
@@ -82,7 +82,7 @@
       {
         "titre": "Gestion responsable de la dette",
         "contenu": "Évite surendettement : taux d'endettement < 33% souvent exigé. N'emprunte pas pour consommer ce que tu ne peux pas payer. Négocie conditions si problème. Cherche conseil (banque, association).",
-        "exemple": "Si revenu net 2000€/mois, limite mensualités totales à 660€/mois pour rester sous 33%.",
+        "exemple": "Si ton revenu net est de 300 000 FCFA/mois, limite tes mensualités totales à 99 000 FCFA/mois pour rester sous 33 %.",
         "questions": ["Quel est ton taux d'endettement potentiel ?","Que ferais-tu si ton revenu baisse ?"]
       }
     ]
@@ -108,7 +108,7 @@
       {
         "titre": "Analyse technique (bases)",
         "contenu": "Analyse technique = étudier le prix et le volume (graphes) pour repérer tendances et points d'entrée/sortie. Concepts : support, résistance, moyenne mobile. C'est plus court terme et nécessite discipline.",
-        "exemple": "Si le prix rebondit plusieurs fois sur un support à 50€, cela peut être un point d'achat pour un trading à court terme.",
+        "exemple": "Si le prix rebondit plusieurs fois sur un support à 30 000 FCFA, cela peut être un point d'achat pour un trading à court terme.",
         "questions": ["Qu'est-ce qu'un support ?","Pourquoi les moyennes mobiles sont utiles ?"]
       },
       {
@@ -131,8 +131,8 @@
       },
       {
         "titre": "Commencer une stratégie d'investissement",
-        "contenu": "Définis horizon et profil risque. Choisis véhicules (compte-titres, PEA, assurance-vie) selon fiscalité. Commence avec ETF puis ajoute actions ciblées. Investissement périodique (DCA) réduit timing risk.",
-        "exemple": "Investis 200€/mois via DCA dans un ETF MSCI World pendant 10 ans. Evite de tenter de timer le marché.",
+        "contenu": "Définis ton horizon et ton profil de risque. Choisis tes véhicules (compte-titres pour investir à la BVMAC ou ailleurs, compte d'épargne, assurance-vie) selon la fiscalité. Commence avec des fonds diversifiés (OPCVM, ETF) puis ajoute des actions ciblées. L'investissement périodique (DCA) réduit le risque de mauvais timing.",
+        "exemple": "Investis 50 000 FCFA/mois en DCA dans un fonds diversifié (OPCVM) ou un ETF mondial pendant 10 ans. Évite de tenter de timer le marché.",
         "questions": ["Quelle stratégie mensuelle commencerais-tu ?","Pourquoi le DCA est utile ?"]
       }
     ]
@@ -298,19 +298,19 @@
       {
         "titre": "De l'idée au business plan",
         "contenu": "Rédiger un business plan clair : problème, solution, marché, modèle économique, projections financières. Le plan sert à convaincre partenaires et investisseurs.",
-        "exemple": "Business plan : marché 1M clients, conversion 1% → 10k clients × ARPU 50€ = 500k€ CA annuel.",
+        "exemple": "Business plan : marché de 1 million de clients, conversion 1 % → 10 000 clients × revenu moyen par client (ARPU) de 30 000 FCFA = 300 millions FCFA de chiffre d'affaires annuel.",
         "questions": ["Quels éléments essentiels dans un business plan ?","Comment estimer ton marché cible ?"]
       },
       {
         "titre": "Levée de fonds et capital-risque",
         "contenu": "Pitch, term-sheet, valorisation pré-money/post-money, dilution, ronde (seed, series A...). Comprendre attentes investisseurs (croissance rapide, scalabilité).",
-        "exemple": "Ronde seed : lève 500k€ pour 10% à valorisation pré-money 4.5M€.",
+        "exemple": "Ronde seed : tu lèves 300 millions FCFA pour 10 % du capital, à une valorisation pré-money de 2,7 milliards FCFA.",
         "questions": ["Qu'est-ce qu'une term-sheet ?","Pourquoi les investisseurs demandent-ils une part du capital ?"]
       },
       {
         "titre": "Gestion financière d'une startup",
         "contenu": "Suivi du burn rate, runway, indicateurs clés (MRR, CAC, LTV). Gérer cash conservativement et prioriser croissance rentable.",
-        "exemple": "Si burn 50k€/mois et 12 mois runway, cherche financement ou réduit burn pour survivre.",
+        "exemple": "Si tu dépenses (burn) 30 millions FCFA/mois et qu'il te reste 12 mois de trésorerie (runway), cherche un financement ou réduis tes dépenses pour survivre.",
         "questions": ["Qu'est-ce que le burn rate ?","Comment prolonger le runway ?"]
       }
     ]

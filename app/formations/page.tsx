@@ -136,7 +136,7 @@ export default function FormationsPage() {
           {filieres.map((filiere) => {
             const theme = getFiliereTheme(filiere.numero);
             return (
-              <section key={filiere.id} id={filiere.id} className="scroll-mt-6">
+              <section key={filiere.id} id={filiere.id} className="scroll-mt-24">
                 <header className="mb-8 flex items-start gap-5">
                   <div
                     className={cn(

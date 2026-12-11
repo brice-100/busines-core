@@ -14,7 +14,7 @@
       {
         "titre": "D'où vient l'argent ?",
         "contenu": "L'argent vient du travail, de l'échange de services, et du commerce. Quand tu fais un travail, tu reçois de l'argent en échange. Quand quelqu'un te vend quelque chose, il reçoit de l'argent en retour. C'est un système d'échange qui permet à tout le monde de partager des biens et des services.",
-        "exemple": "Imagine que tu coupes la pelouse chez ton voisin. Il te donne 10€ parce qu'il n'a pas le temps de le faire lui-même. Cet argent vient de son travail à lui. C'est un échange équitable.",
+        "exemple": "Imagine que tu coupes la pelouse chez ton voisin. Il te donne 1 000 FCFA parce qu'il n'a pas le temps de le faire lui-même. Cet argent vient de son travail à lui. C'est un échange équitable.",
         "questions": [
           "D'où vient l'argent que tes parents gagnent ?",
           "Que peux-tu faire pour gagner de l'argent de poche ?"
@@ -22,7 +22,7 @@
       },
       {
         "titre": "À quoi sert une monnaie ?",
-        "contenu": "La monnaie (argent, euros, francs CFA) est un outil pour échanger des biens. Avant, les gens échangeaient directement (je te donne une poule, tu me donnes du riz). Avec la monnaie, c'est plus simple. Tout le monde accepte l'argent, donc tu peux acheter ce que tu veux.",
+        "contenu": "La monnaie (argent, francs CFA, pièces et billets) est un outil pour échanger des biens. Avant, les gens échangeaient directement (je te donne une poule, tu me donnes du riz). Avec la monnaie, c'est plus simple. Tout le monde accepte l'argent, donc tu peux acheter ce que tu veux.",
         "exemple": "Sans monnaie : tu veux un téléphone mais tu n'as qu'une chèvre. Le vendeur veut une chèvre ? Non, il veut des chaussures. Tu dois d'abord trouver quelqu'un qui échange des chaussures contre une chèvre. Avec la monnaie : tu vends ta chèvre, tu reçois de l'argent, tu achètes des chaussures, puis le téléphone. Plus simple !",
         "questions": [
           "Comment ferais-tu les courses sans monnaie ?",
@@ -32,16 +32,16 @@
       {
         "titre": "Besoin vs Envie",
         "contenu": "Un BESOIN est quelque chose d'essentiel pour vivre : nourriture, eau, abri, vêtements. Une ENVIE est quelque chose que tu désires mais qui n'est pas essentiel : les jeux vidéo, les bonbons, les vêtements à la mode. Bien gérer son argent, c'est d'abord satisfaire ses besoins, puis utiliser ce qui reste pour ses envies.",
-        "exemple": "Besoin : tu as besoin de chaussures pour aller à l'école. Envie : tu veux les dernières Air Jordan qui coûtent 120€ alors qu'une paire normale coûte 40€. C'est normal d'avoir des envies, mais tu dois d'abord payer tes besoins.",
+        "exemple": "Besoin : tu as besoin de chaussures pour aller à l'école. Envie : tu veux les dernières Air Jordan qui coûtent 60 000 FCFA alors qu'une paire normale coûte 15 000 FCFA. C'est normal d'avoir des envies, mais tu dois d'abord payer tes besoins.",
         "questions": [
           "Fais une liste de 5 besoins et 5 envies.",
-          "Si tu gagnes 20€, comment tu les dépenses ?"
+          "Si tu gagnes 5 000 FCFA, comment tu les dépenses ?"
         ]
       },
       {
         "titre": "Pourquoi on ne peut pas imprimer d'argent ?",
-        "contenu": "Si on imprimait de l'argent sans limite, tout le monde en aurait beaucoup. Mais si tout le monde a beaucoup d'argent, les prix montent (inflation). Exemple : une baguette coûte 1€. Si tout le monde a 10 fois plus d'argent, la boulangère augmente le prix à 10€. Tu as plus d'argent mais tu ne peux rien acheter de plus. L'argent n'a de valeur que s'il est rare.",
-        "exemple": "Imagine qu'on donne 1000€ à chaque élève demain. Chouette ! Mais demain, l'école augmente les prix de la cantine de 900€ (les cookies coûteraient 50€ au lieu de 1€). Tu as plus d'argent mais tu ne peux acheter qu'un cookie au lieu de plusieurs. L'inflation tue le pouvoir d'achat.",
+        "contenu": "Si on imprimait de l'argent sans limite, tout le monde en aurait beaucoup. Mais si tout le monde a beaucoup d'argent, les prix montent (inflation). Exemple : un pain coûte 150 FCFA. Si tout le monde a 10 fois plus d'argent, la boulangère augmente le prix à 1 500 FCFA. Tu as plus d'argent mais tu ne peux rien acheter de plus. L'argent n'a de valeur que s'il est rare.",
+        "exemple": "Imagine qu'on donne 100 000 FCFA à chaque élève demain. Chouette ! Mais le lendemain, la cantine multiplie ses prix par 50 (un beignet coûterait 2 500 FCFA au lieu de 50 FCFA). Tu as plus d'argent mais tu ne peux pas acheter plus de beignets qu'avant. L'inflation tue le pouvoir d'achat.",
         "questions": [
           "Pourquoi l'argent a-t-il de la valeur ?",
           "Qu'est-ce que l'inflation ? Comment ça te touche ?"
@@ -158,7 +158,7 @@
       },
       {
         "titre": "Pourquoi garder son argent à la banque",
-        "contenu": "Raisons : (1) SÉCURITÉ : moins de risque de vol. (2) INTÉRÊT : tu gagnes un petit bonus. (3) TRACES : tu sais où est allé chaque euro. (4) ACCÈS : tu peux retirer n'importe quand. (5) CRÉDIT FUTUR : si tu montres que tu gères bien ton compte, la banque peut t'aider à emprunter pour un projet.",
+        "contenu": "Raisons : (1) SÉCURITÉ : moins de risque de vol. (2) INTÉRÊT : tu gagnes un petit bonus. (3) TRACES : tu sais où est allé chaque franc. (4) ACCÈS : tu peux retirer n'importe quand. (5) CRÉDIT FUTUR : si tu montres que tu gères bien ton compte, la banque peut t'aider à emprunter pour un projet.",
         "exemple": "Tu as 100000 FCFA. À la maison : risque de vol, pas d'intérêt, pas de trace. À la banque : sécurisé, tu gagnes 2000 FCFA d'intérêt en 1 an, tu as une preuve de chaque transactions.",
         "questions": [
           "Quels sont les avantages d'avoir un compte bancaire ?",

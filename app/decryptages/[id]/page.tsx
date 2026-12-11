@@ -21,6 +21,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { RoleBadge } from "@/components/ui/RoleBadge";
 import { PinButton } from "@/components/ui/PinButton";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
 
 export default function ArticleDetailPage() {
   const params = useParams();
@@ -96,14 +97,7 @@ export default function ArticleDetailPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 lg:py-12">
 
-      {/* Bouton Retour */}
-      <button
-        onClick={() => router.back()}
-        className="flex items-center gap-2 text-gray-500 hover:text-primary text-sm font-medium mb-8 transition-colors group"
-      >
-        <ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition-transform" />
-        Retour aux Décryptages
-      </button>
+      <Breadcrumb className="mb-8" items={[{ label: "Décryptages", href: "/decryptages" }, { label: article.titre }]} />
 
       {/* Hero Image */}
       {article.image && (

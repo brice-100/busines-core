@@ -16,7 +16,7 @@ export const explorerItems: ExplorerItem[] = [
     id: "quest-ce-que-la-fintech",
     title: "Qu'est-ce que la Fintech ?",
     desc: "Bases et fondamentaux",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1681826291722-70bd7e9e6fc3?q=80&w=800&auto=format&fit=crop",
     categories: ["Fintech", "Économie"],
     details: {
       overview: "La Fintech (technologie financière) désigne les entreprises qui utilisent des technologies innovantes pour repenser, améliorer ou automatiser les services financiers traditionnels.",
@@ -29,10 +29,10 @@ export const explorerItems: ExplorerItem[] = [
     }
   },
   {
-    id: "les-differents-types-de-monnaie",
+    id: "les-differentstypes-de-monnaie",
     title: "Les différents types de monnaie",
     desc: "De l'or aux cryptomonnaies",
-    image: "https://images.unsplash.com/photo-1621416894569-0f39ed31d247?q=80&w=800&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1533234944761-2f5337579079?q=80&w=800&auto=format&fit=crop",
     categories: ["Monnaie", "Économie"],
     details: {
       overview: "La monnaie a pris de nombreuses formes au cours de l'histoire. Aujourd'hui, elle se divise en plusieurs catégories principales qui coexistent dans notre économie.",
@@ -48,7 +48,7 @@ export const explorerItems: ExplorerItem[] = [
     id: "la-monnaie-electronique",
     title: "La monnaie électronique",
     desc: "L'évolution des paiements",
-    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=800&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1556742031-c6961e8560b0?q=80&w=800&auto=format&fit=crop",
     categories: ["Monnaie", "Paiements"],
     details: {
       overview: "La monnaie électronique est une valeur monétaire stockée sous forme électronique (serveur, carte prépayée, téléphone) représentant une créance sur l'émetteur.",
@@ -61,13 +61,13 @@ export const explorerItems: ExplorerItem[] = [
     }
   },
   {
-    id: "le-mobile-money",
-    title: "Le Mobile Money",
+    id: "la-monnaie-mobile",
+    title: "La monnaie mobile",
     desc: "L'innovation africaine",
-    image: "https://images.unsplash.com/photo-1580048915913-4f8f5cb481c4?q=80&w=800&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1644043350898-2f4ff1e17912?q=80&w=800&auto=format&fit=crop",
     categories: ["Paiements", "Fintech", "Banque"],
     details: {
-      overview: "Le Mobile Money est un service financier accessible via un simple téléphone mobile (souvent par SMS ou USSD), permettant de déposer, transférer et retirer de l'argent.",
+      overview: "La monnaie mobile est un service financier accessible via un simple téléphone mobile (souvent par SMS ou USSD), permettant de déposer, transférer et retirer de l'argent.",
       keyPoints: [
         "Pionnier avec M-Pesa au Kenya dès 2007.",
         "Permet de contourner le manque d'infrastructures bancaires physiques.",
@@ -96,7 +96,7 @@ export const explorerItems: ExplorerItem[] = [
     id: "la-banque-digitale",
     title: "La banque digitale",
     desc: "Les néobanques de demain",
-    image: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?q=80&w=800&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1680878903102-92692799ef36?q=80&w=800&auto=format&fit=crop",
     categories: ["Banque", "Fintech"],
     details: {
       overview: "Les banques digitales et néobanques sont des établissements financiers proposant leurs services exclusivement via des applications mobiles et des plateformes web, sans agence physique.",

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { getUniversiteCourseById } from "@/lib/mock-data";
-import { ArrowLeft, Clock, Layers, GraduationCap } from "lucide-react";
+import { Clock, Layers, GraduationCap } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
 
 interface PageProps {
   params: Promise<{
@@ -28,12 +28,13 @@ export default async function CourseDetailPage({ params }: PageProps) {
   return (
     <div className="flex flex-col w-full">
       <div className="mb-8">
-        <Link href="/juniors/universite">
-          <button className="flex items-center gap-2 text-secondary hover:text-green-600 transition-colors mb-6 font-semibold">
-            <ArrowLeft className="h-5 w-5" />
-            Retour aux cours
-          </button>
-        </Link>
+        <Breadcrumb
+          items={[
+            { label: "Juniors", href: "/juniors" },
+            { label: "Université", href: "/juniors/universite" },
+            { label: course.titre },
+          ]}
+        />
 
         <div className="flex items-start justify-between mb-4">
           <div className="flex-1">
@@ -156,11 +157,9 @@ export default async function CourseDetailPage({ params }: PageProps) {
           <p>Cours créé par <span className="font-semibold text-gray-700">{course.auteur}</span></p>
           <p>Publié le {new Date(course.publishedAt).toLocaleDateString("fr-FR")}</p>
         </div>
-        <Link href="/juniors/universite">
-          <Button variant="outline" className="rounded-full">
-            ← Voir les autres cours
-          </Button>
-        </Link>
+        <Button href="/juniors/universite" variant="outline" className="rounded-full">
+          ← Voir les autres cours
+        </Button>
       </div>
     </div>
   );

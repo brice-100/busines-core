@@ -23,7 +23,7 @@ Next.js 15.1 (App Router) · React 19 · TypeScript strict · Tailwind CSS 4 (`@
 | `components/layout/` | `MainLayout` (shell), `Sidebar` (navigation), `Navbar` (recherche, épingles, avatar), `Footer` |
 | `components/ui/` | Primitives : `Button`, `Card`, `Badge`, `Input`, `Modal`, `GlobalSearch`, `PinButton`, `RoleBadge` |
 | `components/modules/<univers>/` | Composants propres à un univers |
-| `components/AdjaBubble.tsx`, `AdjaChat.tsx` | Assistant IA flottant / plein écran |
+| `components/AdjaBubble.tsx` | Assistant IA Adja (bulle flottante) ; route `app/api/chat` + base de connaissances `lib/adja-knowledge.ts` (RAG sur les contenus de la plateforme) |
 | `app/<univers>/` | Pages : `explorer`, `formations`, `decryptages`, `juniors`, `carrieres`, `innovation`, `a-propos` |
 | `app/dashboard/` | Espace connecté : accueil, `profile`, `history`, `epingles`, `blogueur` (+`publier`), `admin` |
 | `app/(auth)/` | `login`, `register` |

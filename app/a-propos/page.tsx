@@ -85,9 +85,10 @@ export default function AboutPage() {
         <div className="w-full lg:w-1/2 relative">
           <div className="relative w-full aspect-[4/5] rounded-[2rem] overflow-hidden shadow-2xl">
             <Image
-              src="/images/building.png"
-              alt="Bâtiment moderne BusinessCore"
+              src="/images/douala.jpeg"
+              alt="Carrefour animé du centre de Douala, avec ses taxis jaunes et ses immeubles"
               fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover"
               priority
             />

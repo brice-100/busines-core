@@ -94,7 +94,7 @@ const innovationArticles: InnovationArticle[] = [
   {
     title: "La finance intégrée (Embedded Finance)",
     desc: "Comment les entreprises non financières intègrent des services bancaires dans leur parcours client.",
-    image: "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?q=80&w=800&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1599050751795-6cdaafbc2319?q=80&w=800&auto=format&fit=crop",
     category: "Tendances",
     details: {
       overview: "La finance intégrée permet à n'importe quelle entreprise (e-commerce, mobilité, logiciel SaaS) de proposer des services financiers (paiement, crédit, assurance) directement dans son interface.",
@@ -109,7 +109,7 @@ const innovationArticles: InnovationArticle[] = [
   {
     title: "RegTech : La conformité réinventée",
     desc: "L'utilisation de la technologie pour répondre aux exigences réglementaires de plus en plus complexes.",
-    image: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?q=80&w=800&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1758519288969-4806f015852d?q=80&w=800&auto=format&fit=crop",
     category: "Technologies",
     details: {
       overview: "La 'Regulatory Technology' aide les institutions financières à gérer l'avalanche de nouvelles réglementations (RGPD, DSP2, lutte anti-blanchiment) de manière agile et économique.",
@@ -126,7 +126,7 @@ const innovationArticles: InnovationArticle[] = [
 const featuredStartups = [
   { 
     name: "YooMee Mobile Money", 
-    image: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=800&auto=format&fit=crop", 
+    image: "https://images.unsplash.com/photo-1649486116188-b464d7f864a9?q=80&w=800&auto=format&fit=crop", 
     color: "bg-gray-800 text-yellow-400", 
     desc: "Mobile Money & FAI au Cameroun",
     details: {
@@ -137,7 +137,7 @@ const featuredStartups = [
   },
   { 
     name: "Kudi (Nomba)", 
-    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=800&auto=format&fit=crop", 
+    image: "https://images.unsplash.com/photo-1556742521-9713bf272865?q=80&w=800&auto=format&fit=crop", 
     color: "bg-blue-100 text-blue-600", 
     desc: "Agency banking au Nigeria",
     details: {
@@ -159,7 +159,7 @@ const featuredStartups = [
   },
   { 
     name: "EasyPay", 
-    image: "https://images.unsplash.com/photo-1580048915913-4f8f5cb481c4?q=80&w=800&auto=format&fit=crop", 
+    image: "https://images.unsplash.com/photo-1681826292838-c37fbd22263a?q=80&w=800&auto=format&fit=crop", 
     color: "bg-red-500 text-white", 
     desc: "Agrégateur de paiements locaux",
     details: {

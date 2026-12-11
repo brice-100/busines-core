@@ -94,8 +94,8 @@ export default function ProfilePage() {
       {/* Banner avec contexte africain */}
       <div className="w-full h-48 md:h-64 rounded-3xl overflow-hidden relative mb-8 shadow-md">
         <Image
-          src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=2070&auto=format&fit=crop"
-          alt="Business team in Africa"
+          src="https://images.unsplash.com/photo-1758876202610-bae5608f5051?q=80&w=2070&auto=format&fit=crop"
+          alt=""
           fill
           className="object-cover"
         />

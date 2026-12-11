@@ -1,8 +1,8 @@
 import { getExplorerItemById } from "@/lib/explorer-data";
 import { notFound } from "next/navigation";
-import Link from "next/link";
-import { ArrowLeft, CheckCircle2, Lightbulb } from "lucide-react";
+import { CheckCircle2, Lightbulb } from "lucide-react";
 import { PinButton } from "@/components/ui/PinButton";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
 
 
 interface Props {
@@ -28,14 +28,7 @@ export default async function ExplorerDetailPage({ params }: Props) {
   return (
     <div className="max-w-5xl mx-auto px-4 md:px-8 py-8 w-full animate-fade-in">
       
-      {/* Bouton de retour */}
-      <Link 
-        href="/explorer" 
-        className="inline-flex items-center gap-2 text-gray-500 hover:text-primary transition-colors font-medium text-sm mb-6 bg-white py-2 px-4 rounded-full shadow-sm border border-gray-100 hover:shadow-md"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        Retour à l'exploration
-      </Link>
+      <Breadcrumb items={[{ label: "Explorer", href: "/explorer" }, { label: item.title }]} />
 
       {/* Hero Section */}
       <div className="relative w-full h-[300px] md:h-[400px] rounded-[2rem] overflow-hidden mb-12 shadow-lg shadow-gray-200/50">

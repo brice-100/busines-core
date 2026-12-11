@@ -93,7 +93,7 @@ export default function Navbar({ isSidebarOpen, onToggleSidebar }: NavbarProps) 
 
         {/* Recherche : champ sur ordinateur, bouton sur mobile */}
         <div className="hidden flex-1 md:flex md:justify-center">
-          <GlobalSearch className="relative flex w-full max-w-lg" />
+          <GlobalSearch className="max-w-lg" enableShortcut />
         </div>
         <div className="flex-1 md:hidden" />
         <button
@@ -205,7 +205,7 @@ export default function Navbar({ isSidebarOpen, onToggleSidebar }: NavbarProps) 
       {searchOpen && (
         <div className="border-t border-secondary-100 bg-surface px-4 py-3 md:hidden">
           <div className="flex items-center gap-2">
-            <GlobalSearch className="relative flex flex-1" autoFocus onNavigate={() => setSearchOpen(false)} />
+            <GlobalSearch className="flex-1" autoFocus onNavigate={() => setSearchOpen(false)} />
             <button type="button" onClick={() => setSearchOpen(false)} className={iconButton} aria-label="Fermer la recherche">
               <X className="h-5 w-5" />
             </button>

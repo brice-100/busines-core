@@ -71,7 +71,7 @@ export default function CarrieresPage() {
           {filieres.map(([num, list]) => {
             const theme = getFiliereTheme(num);
             return (
-              <section key={num} id={`filiere-${num}`} className="scroll-mt-6">
+              <section key={num} id={`filiere-${num}`} className="scroll-mt-24">
                 <header className="mb-8 flex items-start gap-5">
                   <div
                     className={cn(

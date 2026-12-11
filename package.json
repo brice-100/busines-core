@@ -9,6 +9,7 @@
     "start": "next start",
     "lint": "next lint",
     "format": "prettier --write .",
+    "eval:adja": "node scripts/eval-adja.mjs",
     "skills:sync": "node -e \"const fs=require('fs');fs.rmSync('.agents/skills',{recursive:true,force:true});fs.cpSync('.claude/skills','.agents/skills',{recursive:true});console.log('Skills copiés vers .agents/skills')\""
   },
   "dependencies": {

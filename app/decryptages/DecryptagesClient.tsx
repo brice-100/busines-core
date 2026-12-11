@@ -62,7 +62,7 @@ export default function DecryptagesClient() {
               <div className="lg:w-2/5 p-6 lg:p-12 relative flex flex-col justify-between text-white min-h-[220px] lg:min-h-[300px] overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img 
-                  src={featuredArticle.image || "https://images.unsplash.com/photo-1580048915913-4f8f5cb481c4?q=80&w=800&auto=format&fit=crop"} 
+                  src={featuredArticle.image || "https://images.unsplash.com/photo-1660673868711-981d95202f1d?q=80&w=800&auto=format&fit=crop"} 
                   alt={featuredArticle.titre} 
                   className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
                 />

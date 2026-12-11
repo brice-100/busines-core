@@ -1,14 +1,21 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { Bot, Send, Sparkles, X, MessageCircle } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Bot, Send, Sparkles, X, MessageCircle, ArrowUpRight } from "lucide-react";
+
+type Source = { n?: number; titre: string; href: string };
 
 type Message = {
   role: "user" | "assistant";
   content: string;
+  /** Pages de BusinessCore citées par Adja. */
+  sources?: Source[];
 };
 
 export default function AdjaBubble() {
+  const pathname = usePathname() ?? "/";
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
@@ -42,7 +49,11 @@ export default function AdjaBubble() {
     setError(null);
 
     try {
-      const payload = { messageHistory: [...messages, userMsg] };
+      // Les sources restent côté client : on n'envoie que le texte, plus la page consultée
+      const payload = {
+        messageHistory: [...messages, userMsg].map(({ role, content }) => ({ role, content })),
+        pagePath: pathname,
+      };
       const response = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -62,9 +73,11 @@ export default function AdjaBubble() {
         return;
       }
 
-      const data = await response.json();
-      const reply = data.reply ?? "";
-      setMessages((prev) => [...prev, { role: "assistant", content: reply }]);
+      const data: { reply?: string; sources?: Source[] } = await response.json();
+      setMessages((prev) => [
+        ...prev,
+        { role: "assistant", content: data.reply ?? "", sources: data.sources ?? [] },
+      ]);
     } catch {
       setError("Le service d'IA est indisponible. Veuillez réessayer plus tard.");
     } finally {
@@ -124,7 +137,7 @@ export default function AdjaBubble() {
               </div>
               <p className="adja-empty-title">Bienvenue 👋</p>
               <p className="adja-empty-subtitle">
-                Je suis Adja, votre assistant IA. Posez-moi une question sur la fintech, l&apos;entrepreneuriat ou les carrières !
+                Je suis Adja, l&apos;assistante de BusinessCore. Posez-moi une question sur la finance, la fintech, le Mobile Money ou les métiers de la finance : je vous réponds à partir des contenus de la plateforme.
               </p>
             </div>
           )}
@@ -147,6 +160,22 @@ export default function AdjaBubble() {
                 }`}
               >
                 {msg.content}
+                {msg.sources && msg.sources.length > 0 && (
+                  <div className="adja-sources">
+                    <p className="adja-sources-title">Sources sur BusinessCore</p>
+                    <ul>
+                      {msg.sources.map((s, i) => (
+                        <li key={s.href}>
+                          <Link href={s.href} className="adja-source-link" onClick={() => setIsOpen(false)}>
+                            <span className="adja-source-num">{s.n ?? i + 1}</span>
+                            <span className="adja-source-label">{s.titre}</span>
+                            <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
             </div>
           ))}

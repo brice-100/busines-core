@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
-  ChevronRight,
   GraduationCap,
   Layers,
   BookOpen,
@@ -17,6 +16,7 @@ import {
 import { SemestreAccordion } from "@/components/modules/formations/SemestreAccordion";
 import { SideNav, type SideNavItem } from "@/components/modules/formations/SideNav";
 import { cn } from "@/lib/utils";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
 
 interface PageProps {
   params: Promise<{ metierId: string; formationId: string }>;
@@ -53,35 +53,32 @@ export default async function FormationPage({ params }: PageProps) {
 
   // Images representant les etablissements
   const getEtablissementImage = (name: string) => {
-    // We use different high-quality Unsplash university/campus photos to simulate the different schools.
+    // Photos d'étudiants et de diplômés africains (illustratives : ce ne sont pas des photos
+    // des établissements eux-mêmes ; à remplacer par des photos officielles quand elles seront fournies).
     const images: Record<string, string> = {
-      "UCAC (Université Catholique d'Afrique Centrale)": "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800&q=80",
-      "UCAC (Université Catholique d'Afrique Centrale) — Yaoundé": "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800&q=80",
-      "ESSEC de Douala (Université de Douala)": "https://images.unsplash.com/photo-1562774053-701939374585?w=800&q=80",
-      "ESSEC de Douala": "https://images.unsplash.com/photo-1562774053-701939374585?w=800&q=80",
-      "FSEG de l'Université de Yaoundé II (Soa)": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800&q=80",
-      "ISSEA (Institut Sous-régional de Statistique et d'Économie Appliquée) — Yaoundé": "https://images.unsplash.com/photo-1519452285022-eb18b8b0e774?w=800&q=80",
-      "IUT de Douala (Université de Douala)": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80",
-      "ISMA (Institut Supérieur du Management des Affaires) — Douala": "https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?w=800&q=80",
-      "Cursus unique du BTS CGE (valable pour TOUS les IPES)": "https://images.unsplash.com/photo-1555626906-fcf10d6851b4?w=800&q=80"
+      "UCAC (Université Catholique d'Afrique Centrale)": "https://images.unsplash.com/photo-1631131426242-0abfa7f209c2?w=800&q=80",
+      "UCAC (Université Catholique d'Afrique Centrale) — Yaoundé": "https://images.unsplash.com/photo-1631131426242-0abfa7f209c2?w=800&q=80",
+      "ESSEC de Douala (Université de Douala)": "https://images.unsplash.com/photo-1759852692971-a2abc6799cbd?w=800&q=80",
+      "ESSEC de Douala": "https://images.unsplash.com/photo-1759852692971-a2abc6799cbd?w=800&q=80",
+      "FSEG de l'Université de Yaoundé II (Soa)": "https://images.unsplash.com/photo-1573167101669-476636b96cea?w=800&q=80",
+      "ISSEA (Institut Sous-régional de Statistique et d'Économie Appliquée) — Yaoundé": "https://images.unsplash.com/photo-1567536894065-1d8a627a9561?w=800&q=80",
+      "IUT de Douala (Université de Douala)": "https://images.unsplash.com/photo-1709811240710-cff5f04deb44?w=800&q=80",
+      "ISMA (Institut Supérieur du Management des Affaires) — Douala": "https://images.unsplash.com/photo-1692883758975-cf33d6055bbe?w=800&q=80",
+      "Cursus unique du BTS CGE (valable pour TOUS les IPES)": "https://images.unsplash.com/photo-1716654716572-7b13ad56ba63?w=800&q=80"
     };
-    return images[name] || "https://images.unsplash.com/photo-1592280771190-3e2e4d571952?w=800&q=80"; // Default campus image
+    return images[name] || "https://images.unsplash.com/photo-1686213011624-8578b598ef0f?w=800&q=80"; // Image par défaut : diplômée
   };
 
   return (
     <div className="flex flex-col">
       {/* Fil d'Ariane */}
-      <nav className="mb-6 flex flex-wrap items-center gap-1.5 text-sm text-gray-400">
-        <Link href="/formations" className="hover:text-primary">
-          Formations
-        </Link>
-        <ChevronRight className="h-4 w-4" />
-        <Link href={`/formations/metier/${metier.id}`} className="hover:text-primary">
-          {metier.nom}
-        </Link>
-        <ChevronRight className="h-4 w-4" />
-        <span className="font-medium text-secondary">{formation.etablissement}</span>
-      </nav>
+      <Breadcrumb
+        items={[
+          { label: "Formations", href: "/formations" },
+          { label: metier.nom, href: `/formations/metier/${metier.id}` },
+          { label: formation.etablissement },
+        ]}
+      />
 
       {/* En-tête formation */}
       <header

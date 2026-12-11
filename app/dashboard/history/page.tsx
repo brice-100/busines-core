@@ -5,7 +5,6 @@ import { useAuth } from "@/lib/auth-context";
 import { Card } from "@/components/ui/Card";
 import { LogEvent } from "@/types";
 import { Clock, Filter, User, Settings, CreditCard, Eye, LayoutDashboard } from "lucide-react";
-import Image from "next/image";
 
 export default function HistoryPage() {
   const { currentUser } = useAuth();
@@ -102,13 +101,8 @@ export default function HistoryPage() {
         </div>
       ) : filteredLogs.length === 0 ? (
         <Card padding="lg" className="text-center flex flex-col items-center justify-center">
-          <div className="h-32 w-32 relative mb-6 opacity-80">
-            <Image
-              src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop"
-              alt="Empty states illustration"
-              fill
-              className="object-cover rounded-full grayscale"
-            />
+          <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-primary-50 text-primary">
+            <Clock className="h-8 w-8" aria-hidden />
           </div>
           <h3 className="text-xl font-bold text-secondary mb-2">Aucune activité trouvée</h3>
           <p className="text-gray-500 max-w-md">

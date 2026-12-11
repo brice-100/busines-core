@@ -19,6 +19,7 @@ import { CarriereTimeline } from "@/components/modules/carrieres/CarriereTimelin
 import { SideNav, type SideNavItem } from "@/components/modules/formations/SideNav";
 import { cn } from "@/lib/utils";
 import { PinButton } from "@/components/ui/PinButton";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -52,15 +53,13 @@ export default async function CarriereMetierPage({ params }: PageProps) {
   return (
     <div className="flex flex-col">
       {/* Fil d'Ariane */}
-      <nav className="mb-6 flex flex-wrap items-center gap-1.5 text-sm text-gray-400">
-        <Link href="/carrieres" className="hover:text-primary">
-          Carrières
-        </Link>
-        <ChevronRight className="h-4 w-4" />
-        <span className={theme.text}>Filière {metier.filiereNum}</span>
-        <ChevronRight className="h-4 w-4" />
-        <span className="font-medium text-secondary">{metier.nom}</span>
-      </nav>
+      <Breadcrumb
+        items={[
+          { label: "Carrières", href: "/carrieres" },
+          { label: `Filière ${metier.filiereNum}`, href: `/carrieres#filiere-${metier.filiereNum}` },
+          { label: metier.nom },
+        ]}
+      />
 
       {/* En-tête */}
       <header

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronRight } from "lucide-react";
 import { getAllFormations, getFormationById } from "@/lib/mock-data";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { PinButton } from "@/components/ui/PinButton";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -29,13 +29,7 @@ export default async function FormationDetail({ params }: PageProps) {
 
   return (
     <div className="flex flex-col">
-      <nav className="mb-6 flex items-center gap-2 text-sm text-gray-400">
-        <Link href="/formations" className="hover:text-primary">
-          Formations
-        </Link>
-        <ChevronRight className="h-4 w-4" />
-        <span className="font-medium text-secondary">{formation.titre}</span>
-      </nav>
+      <Breadcrumb items={[{ label: "Formations", href: "/formations" }, { label: formation.titre }]} />
 
       <Card padding="lg" className="mb-6">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-2">

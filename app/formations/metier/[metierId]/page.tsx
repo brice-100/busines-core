@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
-  ChevronRight,
   Building2,
   BookMarked,
   GraduationCap,
@@ -21,6 +20,7 @@ import { FiliereIcon } from "@/components/modules/formations/FiliereIcon";
 import { SemestreAccordion } from "@/components/modules/formations/SemestreAccordion";
 import { SideNav, type SideNavItem } from "@/components/modules/formations/SideNav";
 import { cn } from "@/lib/utils";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
 
 interface PageProps {
   params: Promise<{ metierId: string }>;
@@ -54,15 +54,13 @@ export default async function MetierPage({ params }: PageProps) {
   return (
     <div className="flex flex-col">
       {/* Fil d'Ariane */}
-      <nav className="mb-6 flex flex-wrap items-center gap-1.5 text-sm text-gray-400">
-        <Link href="/formations" className="hover:text-primary">
-          Formations
-        </Link>
-        <ChevronRight className="h-4 w-4" />
-        <span className={theme.text}>Filière {metier.filiereNum}</span>
-        <ChevronRight className="h-4 w-4" />
-        <span className="font-medium text-secondary">{metier.nom}</span>
-      </nav>
+      <Breadcrumb
+        items={[
+          { label: "Formations", href: "/formations" },
+          { label: `Filière ${metier.filiereNum}`, href: `/formations#${metier.filiereId}` },
+          { label: metier.nom },
+        ]}
+      />
 
       {/* En-tête métier */}
       <header
